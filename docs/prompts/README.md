@@ -4,13 +4,13 @@ These prompts start agents in each role. Every agent also reads `AGENTS.md` at t
 
 ## The roles
 
-| File | Role | How many | When it runs |
-|---|---|---|---|
-| `orchestrator.md` | Runs a milestone: starts the others and keeps work flowing | 1 | Once per milestone, if your tool can start sub-agents |
-| `product-owner.md` | Expands tickets, answers questions, accepts work | 1 | Start and end of each milestone, and on request |
-| `tech-lead.md` | Reviews and merges pull requests | 1 | Whenever pull requests are waiting |
-| `engineer.md` | Builds one ticket at a time in one lane | 4 | Throughout the build step |
-| `qa.md` | End-to-end tests and exploratory testing | 1 | Harness in milestone 0, then the end of each milestone |
+| File               | Role                                                       | How many | When it runs                                           |
+| ------------------ | ---------------------------------------------------------- | -------- | ------------------------------------------------------ |
+| `orchestrator.md`  | Runs a milestone: starts the others and keeps work flowing | 1        | Once per milestone, if your tool can start sub-agents  |
+| `product-owner.md` | Expands tickets, answers questions, accepts work           | 1        | Start and end of each milestone, and on request        |
+| `tech-lead.md`     | Reviews and merges pull requests                           | 1        | Whenever pull requests are waiting                     |
+| `engineer.md`      | Builds one ticket at a time in one lane                    | 4        | Throughout the build step                              |
+| `qa.md`            | End-to-end tests and exploratory testing                   | 1        | Harness in milestone 0, then the end of each milestone |
 
 ## Two ways to run it
 

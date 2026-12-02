@@ -34,7 +34,7 @@ Exit: a guest opens the web build, gets a session, and sees an empty trips list 
 
 ### Wave 0
 
-- [ ] **T-001 Workspace bootstrap** (A)
+- [x] **T-001 Workspace bootstrap** (A)
   - pnpm workspace with `apps/app` (Expo with Expo Router, TypeScript strict) and `packages/core` (Vitest).
   - The app starts on web and shows a home screen with the app name.
   - `packages/core` exports one trivial function with a passing test, imported by the app, to prove the wiring.
@@ -248,11 +248,11 @@ Goal: in the stores, with the one-time purchase working.
 
 ## What the human owner needs to provide, and when
 
-| When | What |
-|---|---|
-| Before M0 ends | Staging Supabase project; Vercel project linked to the repository |
-| During M1 | Google and Apple sign-in credentials for staging |
-| M3 | Approval of the quest list |
-| After M3 | A real travelling group for the validation week |
-| M4 | Nothing if the chosen map provider needs no key; otherwise a key |
-| M6 | Apple and Google developer accounts, RevenueCat account, store products, production Supabase project, a domain for invite links |
+| When           | What                                                                                                                            |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Before M0 ends | Staging Supabase project; Vercel project linked to the repository                                                               |
+| During M1      | Google and Apple sign-in credentials for staging                                                                                |
+| M3             | Approval of the quest list                                                                                                      |
+| After M3       | A real travelling group for the validation week                                                                                 |
+| M4             | Nothing if the chosen map provider needs no key; otherwise a key                                                                |
+| M6             | Apple and Google developer accounts, RevenueCat account, store products, production Supabase project, a domain for invite links |

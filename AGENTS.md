@@ -8,13 +8,13 @@ This file is the team's working agreement. It applies to every agent in every ro
 
 The project is built by a small team of agents, each with one role per session:
 
-| Role | Count | Owns |
-|---|---|---|
-| Product owner | 1 | `docs/BACKLOG.md`, ticket wording, acceptance of finished work |
-| Tech lead / reviewer | 1 | Code review, `docs/ARCHITECTURE.md`, `docs/adr/`, merge order |
-| Engineer | 4 | One lane each (see below), one ticket at a time |
-| QA | 1 | End-to-end tests, exploratory testing at the end of each milestone |
-| Human owner | 1 | Product decisions, secrets, paid accounts, milestone sign-off |
+| Role                 | Count | Owns                                                               |
+| -------------------- | ----- | ------------------------------------------------------------------ |
+| Product owner        | 1     | `docs/BACKLOG.md`, ticket wording, acceptance of finished work     |
+| Tech lead / reviewer | 1     | Code review, `docs/ARCHITECTURE.md`, `docs/adr/`, merge order      |
+| Engineer             | 4     | One lane each (see below), one ticket at a time                    |
+| QA                   | 1     | End-to-end tests, exploratory testing at the end of each milestone |
+| Human owner          | 1     | Product decisions, secrets, paid accounts, milestone sign-off      |
 
 Role prompts live in `docs/prompts/`. Your session's prompt tells you which role you hold.
 
@@ -22,14 +22,14 @@ Role prompts live in `docs/prompts/`. Your session's prompt tells you which role
 
 Four engineers work in parallel. Parallel work only stays cheap if two engineers rarely touch the same file, so each lane owns a set of paths. Edit files outside your lane only when your ticket says so.
 
-| Lane | Area | Owned paths |
-|---|---|---|
-| A: Platform | Tooling, CI, app shell, sign-in, shared UI components, releases | root config, `.github/`, `apps/app/app/_layout.tsx`, `apps/app/src/ui/`, `apps/app/src/features/auth/` |
-| B: Data | Database, security rules, domain logic, offline sync | `supabase/`, `packages/core/`, `apps/app/src/data/` |
-| C: Trips and expenses | Trip, expense, balance and settle-up screens | `apps/app/src/features/trips/`, `.../expenses/`, `.../balances/` |
-| D: Experience | Invites and members, then quests, map, timeline, recap | `apps/app/src/features/invite/`, `.../members/`, `.../quests/`, `.../map/`, `.../recap/` |
+| Lane                  | Area                                                            | Owned paths                                                                                                |
+| --------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| A: Platform           | Tooling, CI, app shell, sign-in, shared UI components, releases | root config, `.github/`, `apps/app/src/app/_layout.tsx`, `apps/app/src/ui/`, `apps/app/src/features/auth/` |
+| B: Data               | Database, security rules, domain logic, offline sync            | `supabase/`, `packages/core/`, `apps/app/src/data/`                                                        |
+| C: Trips and expenses | Trip, expense, balance and settle-up screens                    | `apps/app/src/features/trips/`, `.../expenses/`, `.../balances/`                                           |
+| D: Experience         | Invites and members, then quests, map, timeline, recap          | `apps/app/src/features/invite/`, `.../members/`, `.../quests/`, `.../map/`, `.../recap/`                   |
 
-Route files under `apps/app/app/` are thin: they import a screen from a feature folder and render it. The lane that owns the feature owns its route file.
+Route files under `apps/app/src/app/` are thin: they import a screen from a feature folder and render it. The lane that owns the feature owns its route file.
 
 If you need something from another lane (a new column, a new shared component, a new function in `packages/core`), do not build it yourself. Add a short "contract request" to your pull request description and tell the product owner, who turns it into a ticket for the owning lane. Meanwhile, code against the agreed interface with a stub.
 
@@ -66,12 +66,12 @@ A ticket is done when all of these are true:
 
 ## Testing layers
 
-| Layer | Tool | What belongs here |
-|---|---|---|
-| Unit | Vitest | All of `packages/core`: money, splits, settling, quest rules, awards |
-| Component | Jest + React Native Testing Library | Screens and components with mocked data hooks |
-| Database | Local Supabase in CI | Migrations apply cleanly; security rules hold |
-| End-to-end | Playwright against the web build | One happy-path flow per milestone feature |
+| Layer      | Tool                                | What belongs here                                                    |
+| ---------- | ----------------------------------- | -------------------------------------------------------------------- |
+| Unit       | Vitest                              | All of `packages/core`: money, splits, settling, quest rules, awards |
+| Component  | Jest + React Native Testing Library | Screens and components with mocked data hooks                        |
+| Database   | Local Supabase in CI                | Migrations apply cleanly; security rules hold                        |
+| End-to-end | Playwright against the web build    | One happy-path flow per milestone feature                            |
 
 Put logic where it is cheapest to test. A calculation inside a component is a defect even when it gives the right answer; it belongs in `packages/core`.
 

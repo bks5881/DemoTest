@@ -8,7 +8,7 @@ One app, three targets. A single Expo (React Native) codebase ships to iOS, Andr
 
 ```
 apps/app/            Expo app (iOS, Android, web)
-  app/               Routes (Expo Router). Thin files only.
+  src/app/           Routes (Expo Router). Thin files only.
   src/features/      One folder per feature: screens, components, hooks
   src/data/          Query and mutation hooks, offline queue, Supabase client
   src/ui/            Shared components and theme
@@ -23,18 +23,18 @@ docs/                Product, architecture, backlog, ADRs, prompts
 
 ## Stack
 
-| Concern | Choice | Reason |
-|---|---|---|
-| Language | TypeScript, strict | One language across app, logic and tests |
-| App | Expo with Expo Router | One codebase for stores and web; agents can verify on web |
-| Workspace | pnpm workspaces | Simple, fast, well supported by Expo |
-| Backend | Supabase: Postgres, Auth, Realtime | Sign-in, row-level security and live updates with almost no server code and low fixed cost |
-| Server state | TanStack Query with a persisted cache and persisted mutation queue | Offline logging and later sync on all three targets without a second database |
-| Domain logic | `packages/core`, tested with Vitest | Money and split rules must be exact and are cheapest to test as pure functions |
-| Maps | MapLibre (native library on phones, MapLibre GL JS on web) behind one `TripMap` component | No per-load fee |
-| Purchases | RevenueCat, one non-consumable product | Handles both stores; added in the last milestone |
-| CI | GitHub Actions | Lint, types, tests, migrations, end-to-end on every pull request |
-| Web hosting | Vercel | Preview deployment per pull request for review and demos |
+| Concern      | Choice                                                                                    | Reason                                                                                     |
+| ------------ | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Language     | TypeScript, strict                                                                        | One language across app, logic and tests                                                   |
+| App          | Expo with Expo Router                                                                     | One codebase for stores and web; agents can verify on web                                  |
+| Workspace    | pnpm workspaces                                                                           | Simple, fast, well supported by Expo                                                       |
+| Backend      | Supabase: Postgres, Auth, Realtime                                                        | Sign-in, row-level security and live updates with almost no server code and low fixed cost |
+| Server state | TanStack Query with a persisted cache and persisted mutation queue                        | Offline logging and later sync on all three targets without a second database              |
+| Domain logic | `packages/core`, tested with Vitest                                                       | Money and split rules must be exact and are cheapest to test as pure functions             |
+| Maps         | MapLibre (native library on phones, MapLibre GL JS on web) behind one `TripMap` component | No per-load fee                                                                            |
+| Purchases    | RevenueCat, one non-consumable product                                                    | Handles both stores; added in the last milestone                                           |
+| CI           | GitHub Actions                                                                            | Lint, types, tests, migrations, end-to-end on every pull request                           |
+| Web hosting  | Vercel                                                                                    | Preview deployment per pull request for review and demos                                   |
 
 At bootstrap (ticket T-001) use the latest stable release of each tool, pin the versions, and list them at the bottom of this file. The choices of map tiles provider and exchange-rate source are made by ADR in the tickets that first need them; both must be free at our scale.
 
@@ -53,15 +53,15 @@ At bootstrap (ticket T-001) use the latest stable release of each tool, pin the 
 
 All tables have `id`, `created_at`, `updated_at`; trip data also has `deleted_at`.
 
-| Table | Key columns | Notes |
-|---|---|---|
-| `profiles` | `id` (auth user), `display_name`, `has_lifetime` | One per signed-in or guest user |
-| `trips` | `name`, `base_currency`, `start_date`, `end_date`, `created_by`, `invite_code` | `invite_code` is long and random |
-| `trip_members` | `trip_id`, `user_id` (nullable), `display_name`, `role` | Null `user_id` means a placeholder waiting to be claimed |
-| `expenses` | `trip_id`, `paid_by` (member), `amount_minor`, `currency`, `rate_to_base`, `amount_base_minor`, `category`, `note`, `occurred_at`, `utc_offset_min`, `lat`, `lng`, `place_name`, `country_code` | Place fields are optional |
-| `expense_shares` | `expense_id`, `member_id`, `share_minor` | Sum equals `amount_minor` |
-| `settlements` | `trip_id`, `from_member`, `to_member`, `amount_minor`, `currency`, `settled_at` | A recorded payment between members |
-| `quest_completions` | `trip_id`, `member_id`, `quest_code`, `expense_id`, `points`, `completed_at` | The quest catalogue itself is code in `packages/core` |
+| Table               | Key columns                                                                                                                                                                                     | Notes                                                    |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `profiles`          | `id` (auth user), `display_name`, `has_lifetime`                                                                                                                                                | One per signed-in or guest user                          |
+| `trips`             | `name`, `base_currency`, `start_date`, `end_date`, `created_by`, `invite_code`                                                                                                                  | `invite_code` is long and random                         |
+| `trip_members`      | `trip_id`, `user_id` (nullable), `display_name`, `role`                                                                                                                                         | Null `user_id` means a placeholder waiting to be claimed |
+| `expenses`          | `trip_id`, `paid_by` (member), `amount_minor`, `currency`, `rate_to_base`, `amount_base_minor`, `category`, `note`, `occurred_at`, `utc_offset_min`, `lat`, `lng`, `place_name`, `country_code` | Place fields are optional                                |
+| `expense_shares`    | `expense_id`, `member_id`, `share_minor`                                                                                                                                                        | Sum equals `amount_minor`                                |
+| `settlements`       | `trip_id`, `from_member`, `to_member`, `amount_minor`, `currency`, `settled_at`                                                                                                                 | A recorded payment between members                       |
+| `quest_completions` | `trip_id`, `member_id`, `quest_code`, `expense_id`, `points`, `completed_at`                                                                                                                    | The quest catalogue itself is code in `packages/core`    |
 
 ## Security
 
@@ -82,23 +82,36 @@ All tables have `id`, `created_at`, `updated_at`; trip data also has `deleted_at
 
 Each lives behind an adapter in `src/platform/` with a web fallback and a fake for tests:
 
-| Capability | Native | Web fallback |
-|---|---|---|
-| Location at logging time | Device location, foreground only | Browser geolocation |
-| Place name from coordinates | Device geocoder | Left empty; coordinates still stored |
-| Google and Apple sign-in | Native sign-in | Supabase web redirect |
-| Purchases | RevenueCat | "Buy in the mobile app" notice |
+| Capability                  | Native                           | Web fallback                         |
+| --------------------------- | -------------------------------- | ------------------------------------ |
+| Location at logging time    | Device location, foreground only | Browser geolocation                  |
+| Place name from coordinates | Device geocoder                  | Left empty; coordinates still stored |
+| Google and Apple sign-in    | Native sign-in                   | Supabase web redirect                |
+| Purchases                   | RevenueCat                       | "Buy in the mobile app" notice       |
 
 ## Environments
 
-| Environment | Backend | Used for |
-|---|---|---|
-| Local | Supabase local stack | All agent development and CI |
-| Preview | Hosted Supabase "staging" project | Vercel preview per pull request, milestone demos |
-| Production | Hosted Supabase "production" project | Release |
+| Environment | Backend                              | Used for                                         |
+| ----------- | ------------------------------------ | ------------------------------------------------ |
+| Local       | Supabase local stack                 | All agent development and CI                     |
+| Preview     | Hosted Supabase "staging" project    | Vercel preview per pull request, milestone demos |
+| Production  | Hosted Supabase "production" project | Release                                          |
 
 Agents work against local only. The human owner creates the hosted projects and holds their keys.
 
 ## Pinned versions
 
-To be filled in by ticket T-001.
+Set by T-001. Expo packages are always added with `npx expo install` (run inside `apps/app`) so their versions match the SDK; do not bump them by hand.
+
+| Tool         | Version                                               |
+| ------------ | ----------------------------------------------------- |
+| Node         | 22 or later                                           |
+| pnpm         | 10.28.0 (`packageManager` in the root `package.json`) |
+| TypeScript   | 6.0                                                   |
+| Expo SDK     | 58 (`expo` ~58.1.0)                                   |
+| React Native | 0.88.1                                                |
+| React        | 19.3.0                                                |
+| Expo Router  | ~58.0.33                                              |
+| Vitest       | 5.1                                                   |
+
+Expo changes its APIs between SDK releases, so check the versioned Expo docs (see `apps/app/AGENTS.md`) before using an Expo API from memory.
