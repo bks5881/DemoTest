@@ -43,7 +43,7 @@ Exit: a guest opens the web build, gets a session, and sees an empty trips list 
 
 ### Wave 1 (after T-001)
 
-- [ ] **T-002 CI and pull request template** (A)
+- [x] **T-002 CI and pull request template** (A)
   - GitHub Actions runs `pnpm check` on every pull request and on `main`.
   - Pull request template with: ticket, what changed, why, how verified, screenshots, contract requests.
 - [ ] **T-003 Local database** (B)
