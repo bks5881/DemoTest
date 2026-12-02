@@ -1,1 +1,1 @@
-export { APP_NAME, tripCountLabel } from './app-info';
+export { currencyDecimals, formatMoney } from './money';

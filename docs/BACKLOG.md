@@ -51,7 +51,7 @@ Exit: a guest opens the web build, gets a session, and sees an empty trips list 
   - First migration: `profiles` with row-level security (a user reads and writes only their own row).
   - A database test proves another user cannot read the row. CI runs migrations and database tests.
   - TypeScript types generated from the schema into `apps/app/src/data/`, with a script to regenerate.
-- [ ] **T-004 App shell and base components** (A)
+- [x] **T-004 App shell and base components** (A)
   - Theme (colours, spacing, type) with light and dark mode.
   - Components: `Screen`, `Button`, `TextField`, `ListItem`, `EmptyState`, `MoneyText`. Each has a component test.
   - `strings.ts` and `flags.ts` in place and used by the home screen.
@@ -95,6 +95,7 @@ Exit: two people in two browsers complete the flow below, and an end-to-end test
   - Tests: a member can read the trip; a non-member cannot read or write; a member cannot change another trip.
 - [ ] **T-102 Money in core** (B)
   - `Money` type (minor units and currency), parse from user input, format for display, add, subtract, compare.
+  - Already done in T-004: `formatMoney` and `currencyDecimals` in `packages/core/src/money.ts`. Build on them.
   - Currency table covering zero-, two- and three-decimal currencies.
   - Tests include large values, negative values, and input such as `12,50` and `12.5`.
 - [ ] **T-103 Sign-in and account linking** (A, Human)
