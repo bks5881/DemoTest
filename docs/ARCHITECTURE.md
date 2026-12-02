@@ -78,6 +78,14 @@ All tables have `id`, `created_at`, `updated_at`; trip data also has `deleted_at
 - Each mutation is safe to send twice (upsert by client-made id), because a replay after a half-finished request is normal.
 - The screen shows a small "waiting to sync" mark on unsynced items. Nothing blocks on the network.
 
+## Storage on the device
+
+One synchronous `localStorage` holds both the sign-in session and the persisted query cache: the browser's own on the web, and the SQLite-backed one from `expo-sqlite` on phones (`src/data/storage.ts` and `storage.native.ts`). The query cache is kept for seven days; bump `buster` in `src/data/queryClient.ts` when a cached data shape changes.
+
+## Sessions
+
+`ensureSession()` in `src/data/session.ts` returns the current session or signs in as an anonymous guest, sharing one request between concurrent callers so a guest is never created twice. `SessionGate` shows the app only once the session exists and the profile has loaded. Signing out drops back to a fresh guest.
+
 ## Native-only capabilities
 
 Each lives behind an adapter in `src/platform/` with a web fallback and a fake for tests:

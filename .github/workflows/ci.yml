@@ -24,7 +24,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - name: Web build
-        run: pnpm --filter app build:web
+        run: |
+          cp .env.example apps/app/.env.local
+          pnpm --filter app build:web
 
   database:
     name: Migrations and database tests

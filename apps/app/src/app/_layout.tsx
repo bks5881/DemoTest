@@ -1,5 +1,9 @@
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { StatusBar } from 'expo-status-bar';
+
+import { persistOptions, queryClient } from '@/data';
+import { SessionGate } from '@/features/auth/SessionGate';
 
 import { strings } from '@/strings';
 import { useTheme } from '@/ui';
@@ -21,10 +25,14 @@ export default function RootLayout() {
         },
       }}
     >
-      <Stack>
-        <Stack.Screen name="index" options={{ title: strings.trips.title }} />
-        <Stack.Screen name="trips/[tripId]" options={{ headerShown: false }} />
-      </Stack>
+      <PersistQueryClientProvider client={queryClient} persistOptions={persistOptions}>
+        <SessionGate>
+          <Stack>
+            <Stack.Screen name="index" options={{ title: strings.trips.title }} />
+            <Stack.Screen name="trips/[tripId]" options={{ headerShown: false }} />
+          </Stack>
+        </SessionGate>
+      </PersistQueryClientProvider>
       <StatusBar style="auto" />
     </ThemeProvider>
   );

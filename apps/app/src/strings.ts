@@ -4,6 +4,12 @@
  */
 export const strings = {
   appName: 'Trailtab',
+  session: {
+    loading: 'Getting things ready…',
+    errorTitle: 'Could not connect',
+    errorMessage: 'Check your connection and try again.',
+    retry: 'Try again',
+  },
   trips: {
     title: 'Your trips',
     emptyTitle: 'No trips yet',

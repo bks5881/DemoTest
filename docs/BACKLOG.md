@@ -30,7 +30,7 @@ Goal: an empty app that runs on the web, talks to a local database, and is check
 
 This milestone is deliberately not parallel. One engineer does T-001 alone; nothing else starts until it is merged.
 
-Exit: a guest opens the web build, gets a session, and sees an empty trips list loaded from the database. CI runs lint, types, unit, database and end-to-end checks on every pull request.
+Exit: a guest opens the web build, gets a session, has their profile loaded from the database, and sees the empty trips list. CI runs lint, types, unit, database and end-to-end checks on every pull request.
 
 ### Wave 0
 
@@ -59,11 +59,12 @@ Exit: a guest opens the web build, gets a session, and sees an empty trips list 
 
 ### Wave 2 (after T-003 and T-004)
 
-- [ ] **T-005 Data plumbing and guest session** (B)
+- [x] **T-005 Data plumbing and guest session** (B)
   - Supabase client configured from environment values.
   - TanStack Query provider with a cache persisted to device storage.
   - On first launch the app signs in anonymously and creates a profile. `useSession()` exposes the user.
-  - The home screen loads the (empty) trips list through a query hook.
+  - The app waits for the session and the user's profile (loaded from the database) before showing the home screen, with a retry if that fails.
+  - Done note: the trips table arrives in T-101, so the home screen's trips list starts loading from the database in T-106. Until then the profile load is what proves the round trip.
 - [ ] **T-006 End-to-end harness** (QA)
   - Playwright runs against the web build with the local database.
   - Smoke test: the app opens, a guest session exists, the empty trips list is shown.
