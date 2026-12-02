@@ -95,6 +95,13 @@ Stop and write the question in `docs/QUESTIONS.md` (and in your pull request) wh
 - A choice that would be expensive to reverse gets a short record in `docs/adr/NNNN-title.md`: context, decision, consequences. The tech lead approves these.
 - When a mistake teaches the team something, the fix includes a line in this file so the next agent does not repeat it.
 
+## Database conventions
+
+- Create migrations with `pnpm supabase migration new <name>`; never edit a migration that has reached `main`, add a new one.
+- Row-level security decides which rows a user can touch; column grants decide which fields. Fields only the server may write (such as `has_lifetime`) get no update grant.
+- Every migration gets a pgTAP test in `supabase/tests/database/`. Check the test can fail: briefly break the rule it guards and watch it go red.
+- Commit regenerated types with the migration. CI fails if they are stale.
+
 ## Commands
 
 These exist once ticket T-001 is merged:
@@ -103,7 +110,9 @@ These exist once ticket T-001 is merged:
 pnpm install          # install everything
 pnpm check            # lint + typecheck + unit and component tests
 pnpm dev              # run the app (web) against local Supabase
-pnpm db:start         # start local Supabase
+pnpm db:start         # start local Supabase (needs Docker running)
 pnpm db:reset         # reapply all migrations and seed data
+pnpm db:test          # database tests (pgTAP) in supabase/tests/database/
+pnpm db:types         # regenerate apps/app/src/data/database.types.ts after a migration
 pnpm e2e              # Playwright end-to-end tests against the web build
 ```

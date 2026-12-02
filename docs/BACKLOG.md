@@ -46,7 +46,7 @@ Exit: a guest opens the web build, gets a session, and sees an empty trips list 
 - [x] **T-002 CI and pull request template** (A)
   - GitHub Actions runs `pnpm check` on every pull request and on `main`.
   - Pull request template with: ticket, what changed, why, how verified, screenshots, contract requests.
-- [ ] **T-003 Local database** (B)
+- [x] **T-003 Local database** (B)
   - Supabase local stack with `pnpm db:start` and `pnpm db:reset`.
   - First migration: `profiles` with row-level security (a user reads and writes only their own row).
   - A database test proves another user cannot read the row. CI runs migrations and database tests.

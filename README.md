@@ -21,6 +21,20 @@ pnpm dev
 
 `pnpm dev` starts the app for the web; press `i` or `a` in the same terminal for an iOS simulator or Android emulator if you have one.
 
+## Local database
+
+Needs Docker. The first start downloads the Supabase images and takes a minute or two.
+
+```bash
+pnpm db:start
+```
+
+```bash
+cp .env.example apps/app/.env.local
+```
+
+Database tests run with `pnpm db:test`.
+
 ## Check it
 
 ```bash
@@ -34,5 +48,6 @@ This runs lint, formatting, type checks and tests for the whole workspace. CI ru
 ```
 apps/app/        Expo app for iOS, Android and web (routes in src/app/)
 packages/core/   Pure TypeScript domain logic with Vitest tests
+supabase/        Migrations, database tests and local config
 docs/            Product, architecture, backlog and agent prompts
 ```
