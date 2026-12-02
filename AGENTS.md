@@ -104,7 +104,7 @@ Stop and write the question in `docs/QUESTIONS.md` (and in your pull request) wh
 
 ## Commands
 
-These exist once ticket T-001 is merged:
+All of these exist now:
 
 ```bash
 pnpm install          # install everything
@@ -114,5 +114,5 @@ pnpm db:start         # start local Supabase (needs Docker running)
 pnpm db:reset         # reapply all migrations and seed data
 pnpm db:test          # database tests (pgTAP) in supabase/tests/database/
 pnpm db:types         # regenerate apps/app/src/data/database.types.ts after a migration
-pnpm e2e              # Playwright end-to-end tests against the web build
+pnpm e2e              # Playwright end-to-end tests against the web build (needs pnpm db:start)
 ```

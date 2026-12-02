@@ -65,7 +65,7 @@ Exit: a guest opens the web build, gets a session, has their profile loaded from
   - On first launch the app signs in anonymously and creates a profile. `useSession()` exposes the user.
   - The app waits for the session and the user's profile (loaded from the database) before showing the home screen, with a retry if that fails.
   - Done note: the trips table arrives in T-101, so the home screen's trips list starts loading from the database in T-106. Until then the profile load is what proves the round trip.
-- [ ] **T-006 End-to-end harness** (QA)
+- [x] **T-006 End-to-end harness** (QA)
   - Playwright runs against the web build with the local database.
   - Smoke test: the app opens, a guest session exists, the empty trips list is shown.
   - CI runs it on every pull request and uploads a screenshot on failure.

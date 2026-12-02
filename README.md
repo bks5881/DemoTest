@@ -43,11 +43,18 @@ pnpm check
 
 This runs lint, formatting, type checks and tests for the whole workspace. CI runs the same command.
 
+End-to-end tests build the web app and drive it in Chromium against the local database, so start that first:
+
+```bash
+pnpm e2e
+```
+
 ## Layout
 
 ```
 apps/app/        Expo app for iOS, Android and web (routes in src/app/)
 packages/core/   Pure TypeScript domain logic with Vitest tests
 supabase/        Migrations, database tests and local config
+e2e/             Playwright end-to-end tests
 docs/            Product, architecture, backlog and agent prompts
 ```
